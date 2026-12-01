@@ -10,7 +10,7 @@ Normal HTTP polling resumes when Wi-Fi returns. Pending control commands are dis
 
 ## Validation
 
-The ESP-IDF build, firmware package, and three host tests passed. Physical flashing, enrollment, and recovery after network/controller restarts remain required.
+The ESP-IDF build, firmware package, and three host tests passed. A physical display was backed up, flashed with verified image hashes, and enrolled at the stable local origin. After a separate device reboot, serial status confirmed Wi-Fi, authenticated Pod connection, fresh device/thermal status, base connection, and both alarm lists. Touch controls and recovery after a router outage remain separate physical acceptance checks.
 
 ## Related application work
 
