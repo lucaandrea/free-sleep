@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Package the built board images and explicit flash offsets, without NVS or secrets."""
+import argparse
 import hashlib
 import json
 import pathlib
@@ -7,7 +8,10 @@ import shutil
 import zipfile
 
 root = pathlib.Path(__file__).resolve().parent.parent
-build = root / "build"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--build-dir", type=pathlib.Path, default=root / "build")
+arguments_cli = parser.parse_args()
+build = arguments_cli.build_dir.resolve()
 arguments = json.loads((build / "flasher_args.json").read_text())
 output = root / "dist/free-sleep-waveshare-amoled"
 output.mkdir(parents=True, exist_ok=True)
