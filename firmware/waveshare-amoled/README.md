@@ -94,6 +94,15 @@ The normal provisioning tool prompts for SSID, password, controller origin and o
 
 Use the controller origin only, such as `https://pod.example` or `http://192.168.1.10:3000`; do not include `/api`, credentials, query parameters or fragments. An existing configuration can be replaced by running the provisioning tool again over USB.
 
+For a controller advertising the stable local name, enroll
+`http://sleepypod.local:3000` instead of a DHCP address. The firmware explicitly
+enables ESP-IDF's mDNS hostname queries and resolves the enrolled origin through
+its normal HTTP client. Read polling resumes after Wi-Fi returns; pending control
+commands are discarded on disconnect. It never copies a saved key to an arbitrary
+discovered address. This needs one USB provisioning update on an already deployed
+remote that still stores an old numeric address. A firmware build alone cannot
+change that device's saved configuration.
+
 ## Verification
 
 ```sh
